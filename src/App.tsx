@@ -3,6 +3,7 @@ import tofuPoint from './assets/tofu-point.png'
 import { BackBar, Hero, TopBar, Wordmark } from './components/ui.tsx'
 import { boxesLeft, numberWord } from './lib/copy.ts'
 import { type Content, type Message, SURPRISE } from './lib/content.ts'
+import { envelopeId } from './lib/crypto.ts'
 import { draw, pickNickname, pool } from './lib/draw.ts'
 import { dayLabel, formatCountdown, type Gate, gate, shortCountdown, spokenCountdown } from './lib/limits.ts'
 import { recordOpen, toggleFavourite } from './lib/storage.ts'
@@ -146,6 +147,7 @@ function Unlocked({ app, content }: { app: ReturnType<typeof useApp>; content: C
         items={items}
         total={content.messages.length}
         sealed={remaining.length}
+        version={`v${__BUILD__} · boxes ${envelopeId(app.envelopeRef.current)}`}
         onBack={() => go({ k: 'home' })}
         onOpen={(id) => go({ k: 'reveal', id, fromShelf: true })}
       />

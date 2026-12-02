@@ -14,6 +14,7 @@ export function Shelf({
   items,
   total,
   sealed,
+  version,
   onBack,
   onOpen,
 }: {
@@ -21,6 +22,8 @@ export function Shelf({
   items: ShelfItem[]
   total: number
   sealed: number
+  /** Small build and content ids, to check a device has the latest. */
+  version: string
   onBack: () => void
   onOpen: (id: string) => void
 }) {
@@ -84,6 +87,8 @@ export function Shelf({
           )}
         </ul>
       )}
+
+      <p className="shelf-version">{version}</p>
     </main>
   )
 }

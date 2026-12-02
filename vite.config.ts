@@ -1,3 +1,4 @@
+import { execSync } from 'node:child_process'
 import react from '@vitejs/plugin-react'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
@@ -29,8 +30,19 @@ function csp(): Plugin {
   }
 }
 
+/** Short commit id shown on the shelf, so a phone can be checked against the latest deploy. */
+function buildId(): string {
+  if (process.env.GITHUB_SHA) return process.env.GITHUB_SHA.slice(0, 7)
+  try {
+    return execSync('git rev-parse --short=7 HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim()
+  } catch {
+    return 'dev'
+  }
+}
+
 export default defineConfig({
   base: '/missme/',
+  define: { __BUILD__: JSON.stringify(buildId()) },
   plugins: [react(), csp()],
   server: { host: true },
   test: {

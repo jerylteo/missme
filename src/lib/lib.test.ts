@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { type Content, type Message, type Rarity, normalizeContent, SURPRISE, validateContent } from './content.ts'
-import { decryptContent, generateCk, isEnvelope, seal, unlock } from './crypto.ts'
+import { decryptContent, envelopeId, generateCk, isEnvelope, seal, unlock } from './crypto.ts'
 import { draw, pool } from './draw.ts'
 import { dayLabel, formatCountdown, gate, shortCountdown, spokenCountdown } from './limits.ts'
 import { EMPTY_STATE, parseState, recordOpen, toggleFavourite } from './storage.ts'
@@ -64,6 +64,13 @@ describe('crypto', () => {
     const env = await seal(content, pins, { iterations: ITER, ck })
     const v = await unlock(env, pins.viewer)
     expect(Array.from(v!.ck)).toEqual(Array.from(ck))
+  })
+})
+
+describe('envelopeId', () => {
+  it('is a short alphanumeric slice of the iv, or ? without an envelope', () => {
+    expect(envelopeId({ iv: 'a+B/c9=xyzW' })).toBe('aBc9xy')
+    expect(envelopeId(null)).toBe('?')
   })
 })
 

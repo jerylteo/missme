@@ -23,6 +23,11 @@ const subtle = globalThis.crypto.subtle
 const enc = new TextEncoder()
 const dec = new TextDecoder()
 
+/** Short id of a sealed file. Every seal or publish draws a new iv, so this changes with each one. */
+export function envelopeId(env: Pick<Envelope, 'iv'> | null): string {
+  return env ? env.iv.replace(/[^A-Za-z0-9]/g, '').slice(0, 6) || '?' : '?'
+}
+
 export function toB64(bytes: Uint8Array): string {
   let s = ''
   for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i])
